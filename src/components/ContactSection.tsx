@@ -60,10 +60,10 @@ export function ContactSection() {
           {/* Left Info & Map */}
           <div className="space-y-6 lg:col-span-5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+              <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700">
                 Start a Project
               </span>
-              <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
                 Let&apos;s Build Your Next Growth Engine
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">

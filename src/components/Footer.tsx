@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useForm } from 'react-hook-form';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AGENCY_BRAND, SERVICES } from '@/data/agency-data';
 
 export function Footer() {
@@ -27,15 +28,18 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="border-t border-white/10 bg-black text-slate-300">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Brand */}
         <div>
-          <Link href="/" className="flex items-center gap-2.5 text-white">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-emerald-600">
-              <Sparkles className="size-4" />
-            </div>
-            <span className="text-lg font-extrabold">{AGENCY_BRAND.name}</span>
+          <Link href="/" className="inline-flex items-center rounded-xl bg-white px-3 py-1.5 shadow-sm">
+            <Image
+              src="/quikboom-logo.png"
+              alt={AGENCY_BRAND.name}
+              width={132}
+              height={75}
+              className="h-10 w-auto object-contain"
+            />
           </Link>
           <p className="mt-4 text-xs leading-relaxed text-slate-400">
             Performance-driven digital marketing, custom software engineering, and CRM automation
@@ -55,6 +59,7 @@ export function Footer() {
               ['Home', '/#home'],
               ['About Us', '/#about'],
               ['Portfolio', '/#portfolio'],
+              ['Plans', '/#plans'],
               ['Our Team', '/#team'],
               ['Blog', '/#blog'],
               ['Contact Us', '/#contact'],

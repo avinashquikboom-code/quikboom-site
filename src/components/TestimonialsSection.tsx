@@ -21,10 +21,10 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700">
               Client Stories
             </span>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Trusted by Ambitious Founders &amp; Marketing Leaders
             </h2>
           </div>
@@ -53,7 +53,7 @@ export function TestimonialsSection() {
           {visible.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-7 shadow-xs"
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-7 shadow-xs transition hover:border-emerald-300"
             >
               <div>
                 <div className="flex items-center justify-between">
@@ -75,7 +75,7 @@ export function TestimonialsSection() {
                   alt={item.name}
                   width={48}
                   height={48}
-                  className="size-12 rounded-full object-cover"
+                  className="size-12 rounded-full object-cover ring-2 ring-emerald-100"
                 />
                 <div>
                   <p className="text-sm font-bold text-slate-900">{item.name}</p>

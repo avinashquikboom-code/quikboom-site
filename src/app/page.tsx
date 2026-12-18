@@ -3,6 +3,7 @@ import { AboutSection } from '@/components/AboutSection';
 import { ServicesSection } from '@/components/ServicesSection';
 import { WhyChooseSection } from '@/components/WhyChooseSection';
 import { PortfolioSection } from '@/components/PortfolioSection';
+import { PlansSection } from '@/components/PlansSection';
 import { ProcessSection } from '@/components/ProcessSection';
 import { TechnologiesSection } from '@/components/TechnologiesSection';
 import { TestimonialsSection } from '@/components/TestimonialsSection';
@@ -18,6 +19,7 @@ export default function HomePage() {
       <ServicesSection />
       <WhyChooseSection />
       <PortfolioSection />
+      <PlansSection />
       <ProcessSection />
       <TechnologiesSection />
       <TestimonialsSection />

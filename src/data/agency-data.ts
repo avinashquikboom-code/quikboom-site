@@ -54,13 +54,13 @@ export interface TeamMember {
 }
 
 export const AGENCY_BRAND = {
-  name: 'VeloceDigital',
-  tagline: 'Digital Marketing & Technology Agency',
-  email: 'hello@velocedigital.in',
+  name: 'QUIKBOOM',
+  tagline: 'Creative, Media, Marketing & Technology Agency',
+  email: 'hello@quikboom.in',
   phone: '+91 92842 16276',
   whatsappNumber: '919284216276',
   address: 'FP 68, Gorwa Ankodia, Canal Ring Road, Vadodara, Gujarat 391330',
-  siteUrl: 'https://velocedigital.in',
+  siteUrl: 'https://quikboom.in',
   mapEmbedUrl: 'https://www.google.com/maps?q=Gorwa+Vadodara+Gujarat+391330&output=embed',
 };
 
@@ -204,12 +204,13 @@ export const PROCESS_STEPS = [
 ];
 
 export const TECHNOLOGIES = [
-  { name: 'Flutter', category: 'Mobile' },
+  { name: 'Flutter', category: 'Cross-Platform' },
+  { name: 'Android', category: 'Mobile' },
+  { name: 'iOS', category: 'Mobile' },
+  { name: 'Swift', category: 'Native iOS' },
   { name: 'React', category: 'Frontend' },
   { name: 'Next.js', category: 'Fullstack' },
   { name: 'Node.js', category: 'Backend' },
-  { name: 'Laravel', category: 'Backend' },
-  { name: 'PHP', category: 'Backend' },
   { name: 'Python', category: 'AI & Data' },
   { name: 'MySQL', category: 'Database' },
   { name: 'PostgreSQL', category: 'Database' },
@@ -331,7 +332,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     company: 'FinScale Advisors',
     avatar: '/images/avatar-1.png',
     rating: 5,
-    review: 'VeloceDigital rebuilt our entire acquisition funnel and CRM automation. Our sales team now responds in under a minute and demo bookings more than tripled.',
+    review: 'QUIKBOOM rebuilt our entire acquisition funnel and CRM automation. Our sales team now responds in under a minute and demo bookings more than tripled.',
   },
   {
     id: 't2',

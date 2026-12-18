@@ -13,8 +13,8 @@ export function AboutSection() {
         <motion.div
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
           className="relative lg:col-span-6"
         >
           <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white p-3 shadow-xl">
@@ -48,7 +48,7 @@ export function AboutSection() {
           transition={{ duration: 0.5 }}
           className="lg:col-span-6"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-emerald-700">
             About Our Agency
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
@@ -61,7 +61,7 @@ export function AboutSection() {
           </p>
 
           <div className="mt-8 space-y-4">
-            <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-emerald-300">
               <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                 <Compass className="size-5" />
               </div>
@@ -74,7 +74,7 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5">
+            <div className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-emerald-300">
               <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                 <Rocket className="size-5" />
               </div>

@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     'SEO Services',
     'Google Ads & PPC',
     'CRM Automation',
-    'VeloceDigital',
+    'QUIKBOOM',
   ],
   openGraph: {
     type: 'website',
