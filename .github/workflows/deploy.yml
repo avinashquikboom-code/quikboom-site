@@ -1,0 +1,87 @@
+name: Build & Deploy Website (ECR → EC2)
+
+# Build the image, push it to ECR, then deploy to the shared AWS server on every push to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Queue instead of cancel: a deploy stopped halfway could leave the site down.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+# Secrets (Settings → Secrets and variables → Actions), the same set as the other projects:
+#   AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY  ECR user (ecr-new-account) with push access to quikboom-site
+#   EC2_HOST, EC2_USER                        the shared AWS server
+#   EC2_SSH_KEY                               private key (public half: github-actions-quikboom-site-deploy)
+env:
+  AWS_REGION: ap-south-1
+  # Must match SITE_ECR_REPOSITORY in config.sh on the server.
+  ECR_REPOSITORY: quikboom-site
+  # The folder on the server that holds config.sh and site.sh (copied there by hand).
+  DEPLOY_DIR: /var/www/quikboom-site
+  EC2_HOST: ${{ secrets.EC2_HOST }}
+  EC2_USER: ${{ secrets.EC2_USER }}
+
+jobs:
+  build-and-deploy:
+    name: Build image, push to ECR, deploy to EC2
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Login to Amazon ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
+
+      # The ECR user can push but cannot create repositories, so the repository is made once in the AWS console.
+      - name: Check ECR repository
+        run: |
+          aws ecr describe-repositories --repository-names "$ECR_REPOSITORY" >/dev/null \
+            || { echo "::error::ECR repository $ECR_REPOSITORY does not exist in $AWS_REGION; create it in the AWS console, then re-run"; exit 1; }
+
+      - name: Build and push image
+        env:
+          IMAGE_URI: ${{ steps.ecr-login.outputs.registry }}/${{ env.ECR_REPOSITORY }}
+        run: |
+          docker build --platform linux/amd64 \
+            -t "$IMAGE_URI:$GITHUB_SHA" -t "$IMAGE_URI:latest" .
+          docker push "$IMAGE_URI:$GITHUB_SHA"
+          docker push "$IMAGE_URI:latest"
+
+      - name: Add SSH key
+        env:
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          (umask 077 && printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key)
+          ssh-keyscan -H "${EC2_HOST}" >> ~/.ssh/known_hosts 2>/dev/null
+
+      # Pin the registry and tag in the server's config.sh, then run site.sh. It fails
+      # the job if the site does not answer on its local port afterwards.
+      - name: Pin image and deploy
+        env:
+          ECR_REGISTRY: ${{ steps.ecr-login.outputs.registry }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes "${EC2_USER}@${EC2_HOST}" \
+            bash -s -- "${DEPLOY_DIR}" "${ECR_REGISTRY}" "${GITHUB_SHA}" <<'REMOTE'
+          set -euo pipefail
+          cd "$1"
+          sed -i "s|^export ECR_REGISTRY=.*|export ECR_REGISTRY=\"$2\"|" config.sh
+          sed -i "s|^export SITE_IMAGE_TAG=.*|export SITE_IMAGE_TAG=\"$3\"|" config.sh
+          ./site.sh
+          REMOTE
